@@ -1,0 +1,13 @@
+# Generated output (rebuild any time with: bash package.sh)
+output/
+
+# Python
+__pycache__/
+*.pyc
+
+# Editor / OS
+.DS_Store
+*.swp
+
+# Claude Code session/harness state
+.claude/

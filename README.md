@@ -1,0 +1,62 @@
+# Kids' Activity Books 🎨
+
+Four print-at-home activity books for a ~7-year-old, designed for a **black & white printer**
+(pure black line-art on white — light on ink, big friendly shapes).
+
+## Build them
+
+```bash
+bash package.sh
+```
+
+Everything is generated into **`output/`** (git-ignored): individual + combined PDFs in
+`output/pdfs/`, plus QA preview images in `output/qa/`.
+
+## The books (`output/pdfs/`)
+
+| File | Theme |
+|------|-------|
+| `Karate-Activity-Book.pdf` | Karate |
+| `Cricket-Activity-Book.pdf` | Cricket |
+| `Hair-Salon-Activity-Book.pdf` | Girl hair styling |
+| `KPop-Golden-Activity-Book.pdf` | K-Pop superstar (inspired by *KPop Demon Hunters* & the song *Golden*) |
+| `All-Four-Activity-Books.pdf` | All four, combined (32 pages) |
+
+## Each book has 8 pages
+
+1. **Cover** – with a "this book belongs to" line
+2. **Coloring** – a big themed picture
+3. **Math** – 6 themed story problems + a counting box (addition/subtraction within 20)
+4. **Maze** – help the character reach the goal
+5. **Word Search** – 8 themed words to find
+6. **Color by Number** – color the squares to reveal a surprise picture
+7. **Dot-to-Dot** – connect the numbers to reveal a themed shape
+8. **Create & Draw** – an open design activity + fun facts
+
+> No answer key is printed in the books. (The generator still exists — rebuild a book with
+> `build_booklet(theme, answers=True)` if you ever want a grown-up answer sheet.)
+
+## Printing tips
+
+- Print **US Letter**, **100% / Actual Size** (not "fit to page"), single-sided.
+- **Black & white / grayscale** is perfect. Crayons or colored pencils for the coloring,
+  color-by-number, and design pages.
+- Re-print page 2 (coloring) or page 6 (color-by-number) as many times as you like!
+
+*Files are vector PDFs, so they stay crisp at any print size.*
+
+## Project layout
+
+```
+engine.py          rendering toolkit + puzzle generators
+build.py           build one book's HTML  ->  output/<name>.html
+render.sh          HTML -> PDF (+ QA pngs) via headless Chrome
+package.sh         build + render all 4 + merge  ->  output/pdfs/
+theme_*.py         one data module per theme (karate, cricket, hair, kpop)
+feedback/          your notes for the next iteration (tracked in git)
+output/            generated PDFs + previews (git-ignored)
+```
+
+## Feedback
+
+Put notes in [`feedback/`](feedback/) and I'll fold them into the next round.

@@ -22,6 +22,30 @@ Newest entries at the top. Each round: **Feedback** (what you asked) → **Chang
 
 ---
 
+## 2026-06-10 — four new books
+
+**Feedback**
+- Make PDFs for: (1) Mini Pouch Craft, (2) Mechanical Engineer, (3) EVS in communication skills, (4) Swimming.
+
+**Changes**
+- Added four new theme modules + books (8 pages each, same format, no answer key):
+  `theme_pouch.py` (drawstring pouch / sewing), `theme_engineer.py` (robot + gears),
+  `theme_comm.py` (Communication — interpreted as a kid-level EVS book on talking/listening +
+  letters/phones, with words like HELLO/PLEASE/LISTEN), `theme_swim.py` (swimmer, pool, fish).
+- Added reusable `rays()` and `ribbon()` helpers to `engine.py`; added `qabuild.py` (renders a book
+  with the answer key appended for QA only).
+- Made `package.sh` data-driven: `bash package.sh [theme ...]` (default all 8) → friendly-named PDFs +
+  `All-Activity-Books.pdf`.
+- Visually QA'd every cover/coloring page and verified each puzzle solves (dot-to-dot reveals: pouch,
+  gear, speech bubble, goggles; color-by-number reveals: pouch, robot, envelope, fish) and all math
+  answers are correct.
+
+> Open question for #3 (Communication): I read "EVS in communication skills" as a general kid-level
+> communication book. If you meant something narrower (e.g. only *means of communication*, or only
+> *manners/soft skills*), drop a note here and I'll refocus it.
+
+---
+
 ## (next round goes here)
 
 **Feedback**

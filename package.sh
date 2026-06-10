@@ -1,23 +1,31 @@
 #!/usr/bin/env bash
-# Build + render all four booklets to crisp vector PDFs, give them friendly
-# names, and merge into one combined pack. All artifacts land in output/ (gitignored).
+# package.sh [theme ...]  -> build + render the given themes (default: all) to vector
+# PDFs in output/pdfs/ with friendly names, then merge into one combined pack.
 set -e
 cd "$(dirname "$0")"
 out="output"
-order=(karate cricket hair kpop)
-pretty_karate="Karate-Activity-Book"
-pretty_cricket="Cricket-Activity-Book"
-pretty_hair="Hair-Salon-Activity-Book"
-pretty_kpop="KPop-Golden-Activity-Book"
+pretty() { case "$1" in
+  karate)   echo "Karate-Activity-Book";;
+  cricket)  echo "Cricket-Activity-Book";;
+  hair)     echo "Hair-Salon-Activity-Book";;
+  kpop)     echo "KPop-Golden-Activity-Book";;
+  pouch)    echo "Mini-Pouch-Craft-Activity-Book";;
+  engineer) echo "Mechanical-Engineer-Activity-Book";;
+  comm)     echo "Communication-EVS-Activity-Book";;
+  swim)     echo "Swimming-Activity-Book";;
+  *)        echo "$1-Activity-Book";; esac; }
+order=("$@")
+[ ${#order[@]} -eq 0 ] && order=(karate cricket hair kpop pouch engineer comm swim)
 mkdir -p "$out/pdfs"
+merge=()
 for k in "${order[@]}"; do
   python3 build.py "$k" >/dev/null
   bash render.sh "$k" 90 >/dev/null
-  pv="pretty_${k}"; cp "$out/$k.pdf" "$out/pdfs/${!pv}.pdf"
-  echo "  built $out/pdfs/${!pv}.pdf"
+  p="$(pretty "$k")"
+  cp "$out/$k.pdf" "$out/pdfs/$p.pdf"
+  merge+=("$out/pdfs/$p.pdf")
+  echo "  built $out/pdfs/$p.pdf"
 done
-pdfunite "$out/pdfs/${pretty_karate}.pdf" "$out/pdfs/${pretty_cricket}.pdf" \
-         "$out/pdfs/${pretty_hair}.pdf"   "$out/pdfs/${pretty_kpop}.pdf" \
-         "$out/pdfs/All-Four-Activity-Books.pdf"
-echo "  merged -> $out/pdfs/All-Four-Activity-Books.pdf"
+pdfunite "${merge[@]}" "$out/pdfs/All-Activity-Books.pdf"
+echo "  merged -> $out/pdfs/All-Activity-Books.pdf  (${#merge[@]} books)"
 ls -lh "$out"/pdfs/*.pdf

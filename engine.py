@@ -26,6 +26,26 @@ def star_path(cx, cy, R, inner=None, n=5, rot=-90):
     d = "M%.2f,%.2f " % pts[0] + " ".join("L%.2f,%.2f" % p for p in pts[1:]) + " Z"
     return d
 
+def rays(cx, cy, r0, r1, n=12, sw=1.8):
+    """A burst of straight rays (returns a stroked <g>)."""
+    out = []
+    for i in range(n):
+        a = math.radians(i*360.0/n)
+        out.append("<line x1='%.1f' y1='%.1f' x2='%.1f' y2='%.1f'/>"
+                   % (cx+r0*math.cos(a), cy+r0*math.sin(a), cx+r1*math.cos(a), cy+r1*math.sin(a)))
+    return "<g stroke-width='%g'>%s</g>" % (sw, "".join(out))
+
+def ribbon(cx, cy, w, text, h=28, fs=15):
+    """A simple pointed-end banner with centred text, for cover badges."""
+    x0, x1, y0, y1, n = cx-w/2, cx+w/2, cy-h/2, cy+h/2, 11
+    band = ("<path d='M%g,%g H%g L%g,%g L%g,%g H%g L%g,%g Z' fill='#fff' stroke='#111' "
+            "stroke-width='2.4' stroke-linejoin='round'/>"
+            % (x0,y0, x1, x1+n,cy, x1,y1, x0, x0-n,cy))
+    txt = ("<text x='%g' y='%g' text-anchor='middle' font-family=%r font-size='%g' "
+           "font-weight='800' letter-spacing='2' fill='#111' stroke='none'>%s</text>"
+           % (cx, cy+fs*0.35, FONT, fs, esc(text)))
+    return band + txt
+
 # ----------------------------------------------------------------------------
 # document scaffold
 # ----------------------------------------------------------------------------

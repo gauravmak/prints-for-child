@@ -20,7 +20,13 @@ Everything is generated into **`output/`** (git-ignored): individual + combined 
 | `Cricket-Activity-Book.pdf` | Cricket |
 | `Hair-Salon-Activity-Book.pdf` | Girl hair styling |
 | `KPop-Golden-Activity-Book.pdf` | K-Pop superstar (inspired by *KPop Demon Hunters* & the song *Golden*) |
-| `All-Four-Activity-Books.pdf` | All four, combined (32 pages) |
+| `Mini-Pouch-Craft-Activity-Book.pdf` | Mini pouch craft / sewing |
+| `Mechanical-Engineer-Activity-Book.pdf` | Mechanical engineer (robots & gears) |
+| `Communication-EVS-Activity-Book.pdf` | Communication (EVS: talking, listening, letters, phones) |
+| `Swimming-Activity-Book.pdf` | Swimming |
+| `All-Activity-Books.pdf` | All eight, combined (64 pages) |
+
+Build a subset with e.g. `bash package.sh pouch swim`.
 
 ## Each book has 8 pages
 
@@ -52,7 +58,9 @@ engine.py          rendering toolkit + puzzle generators
 build.py           build one book's HTML  ->  output/<name>.html
 render.sh          HTML -> PDF (+ QA pngs) via headless Chrome
 package.sh         build + render all 4 + merge  ->  output/pdfs/
-theme_*.py         one data module per theme (karate, cricket, hair, kpop)
+qabuild.py         build a book WITH answer key appended (QA only)
+theme_*.py         one data module per theme (karate, cricket, hair, kpop,
+                   pouch, engineer, comm, swim)
 feedback/          your notes for the next iteration (tracked in git)
 output/            generated PDFs + previews (git-ignored)
 ```

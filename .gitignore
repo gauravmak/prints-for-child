@@ -9,5 +9,6 @@ __pycache__/
 .DS_Store
 *.swp
 
-# Claude Code session/harness state
-.claude/
+# Claude Code session/harness state (but keep shared slash commands)
+.claude/*
+!.claude/commands/

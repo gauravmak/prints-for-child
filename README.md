@@ -57,7 +57,8 @@ Build a subset with e.g. `bash package.sh pouch swim`.
 engine.py          rendering toolkit + puzzle generators
 build.py           build one book's HTML  ->  output/<name>.html
 render.sh          HTML -> PDF (+ QA pngs) via headless Chrome
-package.sh         build + render all 4 + merge  ->  output/pdfs/
+package.sh         build + render books (default all) + merge  ->  output/pdfs/
+open-output.sh     open the output/ folder in the file manager (Ubuntu/Linux)
 qabuild.py         build a book WITH answer key appended (QA only)
 theme_*.py         one data module per theme (karate, cricket, hair, kpop,
                    pouch, engineer, comm, swim)

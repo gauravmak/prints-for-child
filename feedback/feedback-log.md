@@ -46,6 +46,28 @@ Newest entries at the top. Each round: **Feedback** (what you asked) → **Chang
 
 ---
 
+## 2026-06-17 — four harder books
+
+**Feedback**
+- Make PDFs for Football, Basketball, Nail art, Barbie Hair color — "a bit more difficult this time".
+
+**Changes**
+- Added a difficulty layer to `engine.py`: word search now takes `ws_dirs` (new `WS_EASY` /
+  `WS_HARD` constants; `WS_HARD` adds backwards + all diagonals) and the instruction line warns when
+  words are hidden backwards. The first eight books keep the easy default (unchanged).
+- Added four new theme modules at the harder level: `theme_football.py` (soccer), `theme_basketball.py`,
+  `theme_nail.py`, `theme_barbie.py` (generic glam doll, not a trademarked likeness). Each uses
+  `ws_dirs=WS_HARD`, 10 words, a 15×15 maze, harder math (a two-step, a "groups of", and a
+  missing-addend problem, numbers up to ~30), a 4–5 colour color-by-number, and a 28–40 point dot-to-dot.
+- `package.sh` now knows all 12 books; `All-Activity-Books.pdf` is 96 pages.
+- Built the four in parallel (one subagent each, self-verifying), then I QA'd every cover, coloring page,
+  and answer key, and confirmed all puzzles solve and all math answers are correct.
+
+> Note on "Football": I made it **association football / soccer** (round ball + net). If you meant
+> **American football**, say so and I'll redo it.
+
+---
+
 ## (next round goes here)
 
 **Feedback**

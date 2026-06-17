@@ -9,13 +9,18 @@ pretty() { case "$1" in
   cricket)  echo "Cricket-Activity-Book";;
   hair)     echo "Hair-Salon-Activity-Book";;
   kpop)     echo "KPop-Golden-Activity-Book";;
-  pouch)    echo "Mini-Pouch-Craft-Activity-Book";;
-  engineer) echo "Mechanical-Engineer-Activity-Book";;
-  comm)     echo "Communication-EVS-Activity-Book";;
-  swim)     echo "Swimming-Activity-Book";;
-  *)        echo "$1-Activity-Book";; esac; }
+  pouch)      echo "Mini-Pouch-Craft-Activity-Book";;
+  engineer)   echo "Mechanical-Engineer-Activity-Book";;
+  comm)       echo "Communication-EVS-Activity-Book";;
+  swim)       echo "Swimming-Activity-Book";;
+  football)   echo "Football-Activity-Book";;
+  basketball) echo "Basketball-Activity-Book";;
+  nail)       echo "Nail-Art-Activity-Book";;
+  barbie)     echo "Barbie-Hair-Color-Activity-Book";;
+  *)          echo "$1-Activity-Book";; esac; }
 order=("$@")
-[ ${#order[@]} -eq 0 ] && order=(karate cricket hair kpop pouch engineer comm swim)
+[ ${#order[@]} -eq 0 ] && order=(karate cricket hair kpop pouch engineer comm swim \
+                                 football basketball nail barbie)
 mkdir -p "$out/pdfs"
 merge=()
 for k in "${order[@]}"; do

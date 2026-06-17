@@ -221,22 +221,34 @@ def render_maze(cols, rows, links, path, show=False, start_icon="", end_icon="",
 # ----------------------------------------------------------------------------
 # WORD SEARCH
 # ----------------------------------------------------------------------------
-def gen_wordsearch(words, seed, size=None):
+WS_EASY = [(1,0),(0,1),(1,1)]                                  # right, down, diag down-right
+WS_HARD = [(1,0),(0,1),(1,1),(-1,0),(0,-1),(-1,-1),(1,-1),(-1,1)]  # + backwards & all diagonals
+
+def _start_range(size, d, L):
+    """valid start indices (lo, hi-exclusive) so the whole word stays in bounds."""
+    if d > 0: return (0, size-(L-1))
+    if d < 0: return (L-1, size)
+    return (0, size)
+
+def gen_wordsearch(words, seed, size=None, dirs=None):
     words = [w.upper().replace(" ","") for w in words]
+    dirs = dirs or WS_EASY
     longest = max(len(w) for w in words)
     if size is None:
         size = max(longest+1, 11)
-    for attempt in range(60):
+    for attempt in range(80):
         rnd = random.Random(seed+attempt)
         grid = [['' for _ in range(size)] for _ in range(size)]
-        dirs = [(1,0),(0,1),(1,1)]
         placements = []; ok_all = True
         for w in sorted(words, key=len, reverse=True):
             placed = False
-            for _ in range(600):
+            for _ in range(800):
                 dc,dr = rnd.choice(dirs)
-                c = rnd.randrange(0, size - dc*(len(w)-1))
-                r = rnd.randrange(0, size - dr*(len(w)-1))
+                clo,chi = _start_range(size, dc, len(w))
+                rlo,rhi = _start_range(size, dr, len(w))
+                if chi<=clo or rhi<=rlo: continue
+                c = rnd.randrange(clo, chi)
+                r = rnd.randrange(rlo, rhi)
                 if all(grid[r+dr*i][c+dc*i] in ('', ch) for i,ch in enumerate(w)):
                     for i,ch in enumerate(w):
                         grid[r+dr*i][c+dc*i] = ch
@@ -394,11 +406,14 @@ def p_maze(t, maze):
 def p_wordsearch(t, ws):
     grid,placements,size = ws
     bank = "".join("<span>%s</span>"%esc(w) for w in t["words"])
+    backwards = any(dc<0 or dr<0 for (_,_,_,dc,dr) in placements)
+    hint = ("Words go across, down, diagonally — and some are hidden BACKWARDS!"
+            if backwards else "Look across → and down ↓ (and some go diagonally ↘).")
     body = ("<p class='instr'>Find the hidden words! "
-            "<small>Look across → and down ↓ (and some go diagonally ↘).</small></p>"
+            "<small>%s</small></p>"
             "<div class='center'>%s</div>"
             "<div class='wordbank'>%s</div>"
-            % (render_wordsearch(grid,placements,show=False), bank))
+            % (hint, render_wordsearch(grid,placements,show=False), bank))
     return page(t["title"], "Word Search", body, "Word Search", t.get("corner_svg",""))
 
 def p_cbn(t):
@@ -456,7 +471,7 @@ ORDER = [p_cover, p_coloring, p_math, p_maze, p_wordsearch, p_cbn, p_dots, p_des
 
 def build_booklet(t, answers=False):
     maze = (t["maze"]["cols"], t["maze"]["rows"]) + gen_maze(t["maze"]["cols"], t["maze"]["rows"], t["seed"])
-    ws = gen_wordsearch(t["words"], t["seed"])
+    ws = gen_wordsearch(t["words"], t["seed"], dirs=t.get("ws_dirs"))
     pages = [
         p_cover(t), p_coloring(t), p_math(t), p_maze(t,maze), p_wordsearch(t,ws),
         p_cbn(t), p_dots(t), p_design(t),

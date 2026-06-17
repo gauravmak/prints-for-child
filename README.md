@@ -24,7 +24,11 @@ Everything is generated into **`output/`** (git-ignored): individual + combined 
 | `Mechanical-Engineer-Activity-Book.pdf` | Mechanical engineer (robots & gears) |
 | `Communication-EVS-Activity-Book.pdf` | Communication (EVS: talking, listening, letters, phones) |
 | `Swimming-Activity-Book.pdf` | Swimming |
-| `All-Activity-Books.pdf` | All eight, combined (64 pages) |
+| `Football-Activity-Book.pdf` | Football / soccer *(harder set)* |
+| `Basketball-Activity-Book.pdf` | Basketball *(harder set)* |
+| `Nail-Art-Activity-Book.pdf` | Nail art *(harder set)* |
+| `Barbie-Hair-Color-Activity-Book.pdf` | Barbie hair color / doll salon *(harder set)* |
+| `All-Activity-Books.pdf` | All twelve, combined (96 pages) |
 
 Build a subset with e.g. `bash package.sh pouch swim`.
 
@@ -41,6 +45,11 @@ Build a subset with e.g. `bash package.sh pouch swim`.
 
 > No answer key is printed in the books. (The generator still exists — rebuild a book with
 > `build_booklet(theme, answers=True)` if you ever want a grown-up answer sheet.)
+
+**Difficulty knobs** (per theme dict): set `ws_dirs = WS_HARD` (from `engine`) so word-search words
+hide backwards and on all diagonals; a bigger `maze` (e.g. `15×15`); harder `math` (two-step,
+"groups of", and missing-addend problems); more colors / a bigger `cbn` grid; and more `dots`. The
+football, basketball, nail, and barbie books use this harder set; the first eight use the easy default.
 
 ## Printing tips
 
@@ -61,7 +70,7 @@ package.sh         build + render books (default all) + merge  ->  output/pdfs/
 open-output.sh     open the output/ folder in the file manager (Ubuntu/Linux)
 qabuild.py         build a book WITH answer key appended (QA only)
 theme_*.py         one data module per theme (karate, cricket, hair, kpop,
-                   pouch, engineer, comm, swim)
+                   pouch, engineer, comm, swim, football, basketball, nail, barbie)
 feedback/          your notes for the next iteration (tracked in git)
 output/            generated PDFs + previews (git-ignored)
 ```

@@ -1,18 +1,28 @@
 # Kids' Activity Books 🎨
 
-Four print-at-home activity books for a ~7-year-old, designed for a **black & white printer**
+Print-at-home books for a ~7-year-old, designed for a **black & white printer**
 (pure black line-art on white — light on ink, big friendly shapes).
+
+Two kinds of books:
+
+- **Fun activity books** — themed coloring/puzzle books (karate, cricket, …)
+- **Subject workbooks** — school-subject practice (Maths, English, EVS, Gujarati,
+  Hindi) plus handwriting and brain games
 
 ## Build them
 
 ```bash
-bash package.sh
+bash package.sh              # everything (15 books)
+bash package.sh maths hindi  # just a subset
 ```
 
 Everything is generated into **`output/`** (git-ignored): individual + combined PDFs in
 `output/pdfs/`, plus QA preview images in `output/qa/`.
 
-## The books (`output/pdfs/`)
+> Requirements: Chrome/Chromium headless, `poppler-utils` (pdftoppm/pdfunite), and
+> `fonts-noto-core` for the Gujarati/Hindi books.
+
+## Fun activity books (`output/pdfs/`) — 8 pages each
 
 | File | Theme |
 |------|-------|
@@ -26,42 +36,50 @@ Everything is generated into **`output/`** (git-ignored): individual + combined 
 | `Swimming-Activity-Book.pdf` | Swimming |
 | `All-Activity-Books.pdf` | All eight, combined (64 pages) |
 
-Build a subset with e.g. `bash package.sh pouch swim`.
+Each has: cover, coloring, math story sums, maze, word search, color-by-number,
+dot-to-dot, and a create & draw page. No answer key is printed (rebuild with
+`build_booklet(theme, answers=True)` for a grown-up sheet).
 
-## Each book has 8 pages
+## Subject workbooks (`output/pdfs/`) — 10 pages each
 
-1. **Cover** – with a "this book belongs to" line
-2. **Coloring** – a big themed picture
-3. **Math** – 6 themed story problems + a counting box (addition/subtraction within 20)
-4. **Maze** – help the character reach the goal
-5. **Word Search** – 8 themed words to find
-6. **Color by Number** – color the squares to reveal a surprise picture
-7. **Dot-to-Dot** – connect the numbers to reveal a themed shape
-8. **Create & Draw** – an open design activity + fun facts
+| File | What's inside |
+|------|---------------|
+| `Maths-Mania-Workbook.pdf` | Numbers to 100, addition & subtraction (with story sums), number bonds & fact families, skip counting, comparing numbers, shapes, telling time, ₹ money |
+| `English-Fun-Workbook.pdf` | Letter sounds, sight words, naming words, opposites, plurals & a/an, sentence unscramble, reading comprehension, rhymes, picture writing |
+| `EVS-Explorer-Workbook.pdf` | Me & my family, parts of a plant, animal homes & babies, five senses, food sorting, water, seasons, safety rules, community helpers |
+| `Gujarati-Majaa-Workbook.pdf` | સ્વર + વ્યંજન tracing, બારાક્ષરી, letter→word matching, word & sentence copywork, Gujarati numerals ૧–૧૦ |
+| `Hindi-Mazaa-Workbook.pdf` | स्वर + व्यंजन tracing, बाराखड़ी, letter→word matching, word & sentence copywork, Hindi numerals १–१० |
+| `Writing-Gym-Workbook.pdf` | **Handwriting builder for a slow writer**: pencil-gym patterns, capital & small letter tracing on 4-line ruling, tricky twins (b/d, p/q), word & sentence copywork, race-the-clock speed games, journal page |
+| `Brain-Games-Workbook.pdf` | 4×4 sudoku, odd one out, secret codes, riddles, copy-the-grid drawing, two-player games, days & months, count & tally, completion certificate |
+| `All-Subject-Workbooks.pdf` | All seven, combined (70 pages) |
 
-> No answer key is printed in the books. (The generator still exists — rebuild a book with
-> `build_booklet(theme, answers=True)` if you ever want a grown-up answer sheet.)
+Tracing pages use light-gray letters to write over and dashed practice boxes.
+The Writing Gym is built for "little and often" — one page a day.
 
 ## Printing tips
 
 - Print **US Letter**, **100% / Actual Size** (not "fit to page"), single-sided.
 - **Black & white / grayscale** is perfect. Crayons or colored pencils for the coloring,
   color-by-number, and design pages.
-- Re-print page 2 (coloring) or page 6 (color-by-number) as many times as you like!
+- Re-print any tracing/practice page as many times as you like — that's the point!
 
 *Files are vector PDFs, so they stay crisp at any print size.*
 
 ## Project layout
 
 ```
-engine.py          rendering toolkit + puzzle generators
-build.py           build one book's HTML  ->  output/<name>.html
-render.sh          HTML -> PDF (+ QA pngs) via headless Chrome
+engine.py          rendering toolkit + puzzle generators (activity books)
+wb_engine.py       worksheet toolkit: ruled tracing lines, trace boxes, matching
+                   columns, vertical sums, clocks, ₹ money, sudoku, pattern rows
+build.py           build one activity book's HTML  ->  output/<name>.html
+buildwb.py         build one subject workbook's HTML  ->  output/<name>.html
+render.sh          HTML -> PDF (+ QA pngs) via headless Chrome/Chromium
 package.sh         build + render books (default all) + merge  ->  output/pdfs/
 open-output.sh     open the output/ folder in the file manager (Ubuntu/Linux)
-qabuild.py         build a book WITH answer key appended (QA only)
-theme_*.py         one data module per theme (karate, cricket, hair, kpop,
-                   pouch, engineer, comm, swim)
+qabuild.py         build an activity book WITH answer key appended (QA only)
+theme_*.py         one data module per activity-book theme
+book_*.py          one module per subject workbook (maths, english, evs,
+                   gujarati, hindi, writing, brain)
 feedback/          your notes for the next iteration (tracked in git)
 output/            generated PDFs + previews (git-ignored)
 ```

@@ -1,9 +1,14 @@
 #!/usr/bin/env bash
-# package.sh [theme ...]  -> build + render the given themes (default: all) to vector
-# PDFs in output/pdfs/ with friendly names, then merge into one combined pack.
+# package.sh [key ...]  -> build + render the given books (default: all) to vector
+# PDFs in output/pdfs/ with friendly names, then merge into combined packs.
+# Two kinds of books:
+#   themes    (theme_*.py, build.py)   -> fun activity books
+#   workbooks (book_*.py,  buildwb.py) -> subject practice workbooks
 set -e
 cd "$(dirname "$0")"
 out="output"
+themes=(karate cricket hair kpop pouch engineer comm swim)
+workbooks=(maths english evs gujarati hindi writing brain)
 pretty() { case "$1" in
   karate)   echo "Karate-Activity-Book";;
   cricket)  echo "Cricket-Activity-Book";;
@@ -13,19 +18,34 @@ pretty() { case "$1" in
   engineer) echo "Mechanical-Engineer-Activity-Book";;
   comm)     echo "Communication-EVS-Activity-Book";;
   swim)     echo "Swimming-Activity-Book";;
-  *)        echo "$1-Activity-Book";; esac; }
+  maths)    echo "Maths-Mania-Workbook";;
+  english)  echo "English-Fun-Workbook";;
+  evs)      echo "EVS-Explorer-Workbook";;
+  gujarati) echo "Gujarati-Majaa-Workbook";;
+  hindi)    echo "Hindi-Mazaa-Workbook";;
+  writing)  echo "Writing-Gym-Workbook";;
+  brain)    echo "Brain-Games-Workbook";;
+  *)        echo "$1-Book";; esac; }
+is_workbook() { case " ${workbooks[*]} " in *" $1 "*) return 0;; *) return 1;; esac; }
 order=("$@")
-[ ${#order[@]} -eq 0 ] && order=(karate cricket hair kpop pouch engineer comm swim)
+[ ${#order[@]} -eq 0 ] && order=("${themes[@]}" "${workbooks[@]}")
 mkdir -p "$out/pdfs"
-merge=()
+merge_themes=(); merge_wb=()
 for k in "${order[@]}"; do
-  python3 build.py "$k" >/dev/null
+  if is_workbook "$k"; then python3 buildwb.py "$k" >/dev/null
+  else python3 build.py "$k" >/dev/null; fi
   bash render.sh "$k" 90 >/dev/null
   p="$(pretty "$k")"
   cp "$out/$k.pdf" "$out/pdfs/$p.pdf"
-  merge+=("$out/pdfs/$p.pdf")
+  if is_workbook "$k"; then merge_wb+=("$out/pdfs/$p.pdf"); else merge_themes+=("$out/pdfs/$p.pdf"); fi
   echo "  built $out/pdfs/$p.pdf"
 done
-pdfunite "${merge[@]}" "$out/pdfs/All-Activity-Books.pdf"
-echo "  merged -> $out/pdfs/All-Activity-Books.pdf  (${#merge[@]} books)"
+if [ ${#merge_themes[@]} -gt 1 ]; then
+  pdfunite "${merge_themes[@]}" "$out/pdfs/All-Activity-Books.pdf"
+  echo "  merged -> $out/pdfs/All-Activity-Books.pdf  (${#merge_themes[@]} books)"
+fi
+if [ ${#merge_wb[@]} -gt 1 ]; then
+  pdfunite "${merge_wb[@]}" "$out/pdfs/All-Subject-Workbooks.pdf"
+  echo "  merged -> $out/pdfs/All-Subject-Workbooks.pdf  (${#merge_wb[@]} workbooks)"
+fi
 ls -lh "$out"/pdfs/*.pdf

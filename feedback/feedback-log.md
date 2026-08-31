@@ -68,6 +68,35 @@ Newest entries at the top. Each round: **Feedback** (what you asked) → **Chang
 
 ---
 
+## 2026-07-23 — grammar worksheet: common & proper nouns
+
+**Feedback**
+- Make an exercise to practise common nouns and proper nouns — he needs practice.
+
+**Changes**
+- Added `theme_nouns.py`, an 8-page **Common & Proper Nouns** practice worksheet (a grammar
+  worksheet, not a puzzle book). Pages: cover (a "HELLO, my name is…" badge) → Learn the Rule
+  (common vs proper cards + a common→proper chart) → Circle the Proper Noun (warm-up pairs) →
+  Circle & Underline (10 sentences, one common + one proper each) → Sort It Out (16-word bank into
+  two columns) → Capital Letters (rewrite lowercase proper nouns + fix 4 sentences) → Your Turn
+  (write your own proper nouns + a matching column) → Write & Draw. Convention throughout:
+  **O circle = proper noun, ___ underline = common noun.** India-friendly examples
+  (Rohan, Delhi, Ganga, Monday…); days/months treated as proper nouns.
+- It reuses the engine's framed B&W look (`page`, `bubble_title`, base CSS) but is a worksheet, so
+  it exposes `build_html(answers=False)` instead of a `theme` dict. Made `build.py` and `qabuild.py`
+  detect `build_html()`, and added `nouns` to `package.sh` (pretty name
+  `Common-and-Proper-Nouns-Worksheet`). Combined pack is now 13 books / 104 pages.
+- No answer key in the child's copy (kept the preference); a grown-up answer sheet is available via
+  `python3 qabuild.py nouns`. Visually QA'd all 8 pages + the answer sheet; fixed a name-badge
+  overlap, made the proper-noun icon a clear crowned "A", and fixed two subtitles that were
+  double-escaping `&` (engine `esc()`s subtitles, so they need a literal `&`).
+
+> Note: examples lean Indian (Rohan, Delhi, Ganga…). Say the word and I can swap in different
+> names/places, add more sentences, or make a harder follow-up (proper nouns for titles like
+> "Uncle Ravi", or common/proper in longer paragraphs).
+
+---
+
 ## (next round goes here)
 
 **Feedback**

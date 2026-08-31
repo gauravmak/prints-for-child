@@ -6,7 +6,8 @@ from engine import build_booklet
 os.makedirs("output", exist_ok=True)
 for name in sys.argv[1:]:
     mod = importlib.import_module("theme_" + name)
-    html = build_booklet(mod.theme, answers=True)
+    html = (mod.build_html(answers=True) if hasattr(mod, "build_html")
+            else build_booklet(mod.theme, answers=True))
     with open(f"output/{name}_ans.html", "w") as f:
         f.write(html)
     print("wrote", f"output/{name}_ans.html")

@@ -28,7 +28,8 @@ Everything is generated into **`output/`** (git-ignored): individual + combined 
 | `Basketball-Activity-Book.pdf` | Basketball *(harder set)* |
 | `Nail-Art-Activity-Book.pdf` | Nail art *(harder set)* |
 | `Barbie-Hair-Color-Activity-Book.pdf` | Barbie hair color / doll salon *(harder set)* |
-| `All-Activity-Books.pdf` | All twelve, combined (96 pages) |
+| `Common-and-Proper-Nouns-Worksheet.pdf` | Grammar practice: common & proper nouns *(worksheet, not a puzzle book)* |
+| `All-Activity-Books.pdf` | All thirteen, combined (104 pages) |
 
 Build a subset with e.g. `bash package.sh pouch swim`.
 
@@ -45,6 +46,16 @@ Build a subset with e.g. `bash package.sh pouch swim`.
 
 > No answer key is printed in the books. (The generator still exists — rebuild a book with
 > `build_booklet(theme, answers=True)` if you ever want a grown-up answer sheet.)
+
+### Grammar worksheet (`nouns`)
+
+`theme_nouns.py` is a different kind of print — an 8-page **common & proper nouns** practice
+worksheet (learn the rule → circle the proper noun → circle & underline in sentences → sort into
+two columns → fix the capital letters → write your own & match → write & draw). It reuses the same
+framed black-and-white look but has its own exercises instead of puzzles, so it defines a
+`build_html()` function (which `build.py` / `package.sh` detect automatically) rather than a `theme`
+dict. A grown-up answer sheet is available with `python3 qabuild.py nouns` (→ `output/nouns_ans.html`,
+render with `bash render.sh nouns_ans`); it is **not** printed in the child's copy.
 
 **Difficulty knobs** (per theme dict): set `ws_dirs = WS_HARD` (from `engine`) so word-search words
 hide backwards and on all diagonals; a bigger `maze` (e.g. `15×15`); harder `math` (two-step,
@@ -69,8 +80,9 @@ render.sh          HTML -> PDF (+ QA pngs) via headless Chrome
 package.sh         build + render books (default all) + merge  ->  output/pdfs/
 open-output.sh     open the output/ folder in the file manager (Ubuntu/Linux)
 qabuild.py         build a book WITH answer key appended (QA only)
-theme_*.py         one data module per theme (karate, cricket, hair, kpop,
-                   pouch, engineer, comm, swim, football, basketball, nail, barbie)
+theme_*.py         one module per book (karate, cricket, hair, kpop, pouch, engineer,
+                   comm, swim, football, basketball, nail, barbie — puzzle books;
+                   nouns — a grammar worksheet with its own build_html())
 feedback/          your notes for the next iteration (tracked in git)
 output/            generated PDFs + previews (git-ignored)
 ```

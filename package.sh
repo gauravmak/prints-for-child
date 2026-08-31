@@ -17,10 +17,11 @@ pretty() { case "$1" in
   basketball) echo "Basketball-Activity-Book";;
   nail)       echo "Nail-Art-Activity-Book";;
   barbie)     echo "Barbie-Hair-Color-Activity-Book";;
+  nouns)      echo "Common-and-Proper-Nouns-Worksheet";;
   *)          echo "$1-Activity-Book";; esac; }
 order=("$@")
 [ ${#order[@]} -eq 0 ] && order=(karate cricket hair kpop pouch engineer comm swim \
-                                 football basketball nail barbie)
+                                 football basketball nail barbie nouns)
 mkdir -p "$out/pdfs"
 merge=()
 for k in "${order[@]}"; do

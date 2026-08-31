@@ -1,6 +1,6 @@
 # Kids' Activity Books 🎨
 
-Four print-at-home activity books for a ~7-year-old, designed for a **black & white printer**
+Print-at-home activity books for a ~7-year-old, designed for a **black & white printer**
 (pure black line-art on white — light on ink, big friendly shapes).
 
 ## Build them
@@ -29,7 +29,11 @@ Everything is generated into **`output/`** (git-ignored): individual + combined 
 | `Nail-Art-Activity-Book.pdf` | Nail art *(harder set)* |
 | `Barbie-Hair-Color-Activity-Book.pdf` | Barbie hair color / doll salon *(harder set)* |
 | `Common-and-Proper-Nouns-Worksheet.pdf` | Grammar practice: common & proper nouns *(worksheet, not a puzzle book)* |
-| `All-Activity-Books.pdf` | All thirteen, combined (104 pages) |
+| `Janmashtami-Activity-Book.pdf` | Janmashtami — matki, flute, peacock feather, cows *(harder set)* |
+| `Chhota-Bheem-Activity-Book.pdf` | A brave little village hero — laddoos, huts, mangoes *(harder set)* |
+| `Simple-Machines-Activity-Book.pdf` | Simple machines: gears, pulleys, levers, ramps *(harder set, EVS)* |
+| `Environment-EVS-Activity-Book.pdf` | Environment: trees, water, the three R's *(harder set, EVS)* |
+| `All-Activity-Books.pdf` | All seventeen, combined (136 pages) |
 
 Build a subset with e.g. `bash package.sh pouch swim`.
 
@@ -60,7 +64,8 @@ render with `bash render.sh nouns_ans`); it is **not** printed in the child's co
 **Difficulty knobs** (per theme dict): set `ws_dirs = WS_HARD` (from `engine`) so word-search words
 hide backwards and on all diagonals; a bigger `maze` (e.g. `15×15`); harder `math` (two-step,
 "groups of", and missing-addend problems); more colors / a bigger `cbn` grid; and more `dots`. The
-football, basketball, nail, and barbie books use this harder set; the first eight use the easy default.
+football, basketball, nail, barbie, janmashtami, bheem, machines and environment books use this
+harder set; the first eight use the easy default.
 
 ## Printing tips
 
@@ -81,7 +86,8 @@ package.sh         build + render books (default all) + merge  ->  output/pdfs/
 open-output.sh     open the output/ folder in the file manager (Ubuntu/Linux)
 qabuild.py         build a book WITH answer key appended (QA only)
 theme_*.py         one module per book (karate, cricket, hair, kpop, pouch, engineer,
-                   comm, swim, football, basketball, nail, barbie — puzzle books;
+                   comm, swim, football, basketball, nail, barbie, janmashtami,
+                   bheem, machines, environment — puzzle books;
                    nouns — a grammar worksheet with its own build_html())
 feedback/          your notes for the next iteration (tracked in git)
 output/            generated PDFs + previews (git-ignored)

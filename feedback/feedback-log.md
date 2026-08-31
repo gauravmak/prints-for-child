@@ -97,6 +97,43 @@ Newest entries at the top. Each round: **Feedback** (what you asked) → **Chang
 
 ---
 
+## 2026-08-31 — four new books: Janmashtami, Chhota Bheem, Machines, Environment
+
+**Feedback**
+- Make PDFs for: Janmashtami, Chhota Bheem, Machines, Environment.
+
+**Changes**
+- Added four new theme modules, all at the **harder level** (same knobs as the football/basketball
+  set: `ws_dirs=WS_HARD`, 10 words, 15x15 maze, two-step / "groups of" / missing-addend math up to
+  ~30, 4-5 colour color-by-number, 29-32 point dot-to-dot):
+  - `theme_janmashtami.py` — matki (dahi handi), bansuri, peacock feather, cows, laddoos.
+    Coloring page: a decorated matki hanging from a flower garland with little Krishna playing the
+    flute and a cow. Dot-to-dot reveals a matki; color-by-number reveals a peacock feather.
+  - `theme_bheem.py` — a **generic little village hero** (strong kid, laddoos, huts, mangoes),
+    titled "LITTLE HERO / Brave Village Adventures". Same approach as the Barbie book: the file
+    keeps the requested name (`Chhota-Bheem-Activity-Book.pdf`) but the art is not a drawing of the
+    trademarked cartoon character. Dot-to-dot reveals a flexed strong arm (the cover art and the
+    puzzle share one point list); color-by-number reveals a laddoo on a plate.
+  - `theme_machines.py` — the six simple machines (gears, pulley + bucket, see-saw/lever, ramp).
+    Kept clearly distinct from the existing mechanical-engineer (robot) book. Dot-to-dot reveals a
+    spanner; color-by-number reveals a cog.
+  - `theme_environment.py` — trees, clean water, the three R's, recycling. Dot-to-dot reveals a
+    watering can; color-by-number reveals a fruit tree.
+- `package.sh` now knows all 17 books; `All-Activity-Books.pdf` is 136 pages. README updated.
+- QA'd every page of all four books plus each grown-up answer sheet: mazes solve, all 10 words place
+  in each word search, all math answers check out, and every dot-to-dot / color-by-number reveal was
+  redrawn until it actually reads as the thing it claims to be (the pot, the arm, the spanner and the
+  watering can each needed a reshape, and the recycling mark was rebuilt as three chasing arrows).
+
+> Note on **Chhota Bheem**: as with Barbie, I made a generic brave-little-hero book rather than a
+> likeness of the TV character. If you'd rather have something closer (e.g. the hero named in the
+> text, or a Dholakpur-style village scene), say so and I'll adjust.
+>
+> Note on **Machines**: I read this as *simple machines* (EVS). If you meant machines at home
+> (fan, mixer, washing machine, tractor...) or big vehicles, I can redo it that way.
+
+---
+
 ## (next round goes here)
 
 **Feedback**

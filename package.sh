@@ -18,10 +18,15 @@ pretty() { case "$1" in
   nail)       echo "Nail-Art-Activity-Book";;
   barbie)     echo "Barbie-Hair-Color-Activity-Book";;
   nouns)      echo "Common-and-Proper-Nouns-Worksheet";;
+  janmashtami) echo "Janmashtami-Activity-Book";;
+  bheem)       echo "Chhota-Bheem-Activity-Book";;
+  machines)    echo "Simple-Machines-Activity-Book";;
+  environment) echo "Environment-EVS-Activity-Book";;
   *)          echo "$1-Activity-Book";; esac; }
 order=("$@")
 [ ${#order[@]} -eq 0 ] && order=(karate cricket hair kpop pouch engineer comm swim \
-                                 football basketball nail barbie nouns)
+                                 football basketball nail barbie nouns \
+                                 janmashtami bheem machines environment)
 mkdir -p "$out/pdfs"
 merge=()
 for k in "${order[@]}"; do

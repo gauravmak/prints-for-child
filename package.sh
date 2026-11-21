@@ -4,6 +4,8 @@
 # Two kinds of books:
 #   themes    (theme_*.py, build.py)   -> fun activity books
 #   workbooks (book_*.py,  buildwb.py) -> subject practice workbooks
+# Test-practice papers (evsut2, engut2, hinut2, gujut2, mathut2) are not in the default set
+# or the combined packs; build them by name:  bash package.sh evsut2 engut2 hinut2 gujut2 mathut2
 set -e
 cd "$(dirname "$0")"
 out="output"
@@ -29,6 +31,11 @@ pretty() { case "$1" in
   bheem)       echo "Chhota-Bheem-Activity-Book";;
   machines)    echo "Simple-Machines-Activity-Book";;
   environment) echo "Environment-EVS-Activity-Book";;
+  evsut2)      echo "EVS-Unit-Test-2-Practice-Papers";;
+  engut2)      echo "English-Unit-Test-2-Practice-Papers";;
+  hinut2)      echo "Hindi-Unit-Test-2-Practice-Papers";;
+  gujut2)      echo "Gujarati-Unit-Test-2-Practice-Papers";;
+  mathut2)     echo "Maths-Unit-Test-2-Practice-Papers";;
   maths)    echo "Maths-Mania-Workbook";;
   english)  echo "English-Fun-Workbook";;
   evs)      echo "EVS-Explorer-Workbook";;

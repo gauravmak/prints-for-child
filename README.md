@@ -65,6 +65,45 @@ framed black-and-white look but has its own exercises instead of puzzles, so it 
 dict. A grown-up answer sheet is available with `python3 qabuild.py nouns` (→ `output/nouns_ans.html`,
 render with `bash render.sh nouns_ans`); it is **not** printed in the child's copy.
 
+### Unit-test practice papers (`evsut2`)
+
+`theme_evsut2.py` holds **five EVS practice papers** for Grade 1 Unit Test 2 (Ch 5 Our Food,
+Ch 7 Houses Around Us, Ch 8 Clothes We Wear). Each paper is 25 marks on 2 pages and follows the
+school's paper style: Section A objective, 12 marks (MCQ, fill in the blanks, true/false, sort);
+Section B subjective, 13 marks (one-sentence answers, one-or-two-sentence answers, one
+situation-based question). The questions are written for this project, not taken from the textbook.
+
+It is not part of the default `bash package.sh` run or the combined packs. Build it by name:
+`bash package.sh evsut2` (→ `output/pdfs/EVS-Unit-Test-2-Practice-Papers.pdf`, 10 pages). The
+grown-up answer key is separate: `python3 qabuild.py evsut2 && bash render.sh evsut2_ans`
+(the key is the last 2 pages of `output/evsut2_ans.pdf`).
+
+`theme_engut2.py` is the same idea for **English**: five 25-mark papers on Wormland, The
+Caterpillar Who Got Lost, Poppins in Snowland, the poems Out in the Garden and The Blackbird, and
+the grammar topics One and Many and This / That / These / Those. Section A objective, 12 marks
+(MCQ, fill in the blanks, true/false, one-and-many, circle the correct word); Section B subjective,
+13 marks (one-sentence answers, think-and-answer, change one to many, a short read-and-write
+question). No story text or poem lines are printed, so it works as a closed-book test. Build with
+`bash package.sh engut2` (→ `output/pdfs/English-Unit-Test-2-Practice-Papers.pdf`); answer key via
+`python3 qabuild.py engut2 && bash render.sh engut2_ans`. It reuses the EVS module's page styles.
+
+`theme_hinut2.py` and `theme_gujut2.py` are the **Hindi** and **Gujarati** papers (five each,
+25 marks, 2 pages per paper). Both are picture-based, as the school's paper style asks: match a
+picture to its letter, circle the right letter or word, fill in missing letters, write the first
+letter, count pictures (Gujarati, ૧૧-૨૦). Hindi covers स्वर अ से अः and व्यंजन क से न; Gujarati
+covers વ્યંજન ક થી ર, સ્વર અ / આ and સંખ્યા ૧૧-૨૦. No matras: every word the child reads or
+writes uses plain letters only. Pictures are emoji from the Noto Color Emoji font (grey on a
+black-and-white printer); the shared helpers live in `ut_indic.py`. Build with
+`bash package.sh hinut2 gujut2`; answer keys via `python3 qabuild.py hinut2 gujut2`.
+
+`theme_mathut2.py` is the **Maths** set (five 25-mark papers, 2 pages each) on Subtraction, More
+About Subtraction and Time. Section A objective, 10 marks (MCQ 3, match the following 4, fill in
+the blanks 3); Section B subjective, 15 marks, "Do as directed" (five very short answers, three
+2-mark short answers, one 4-mark word problem in two parts). Level follows the parent's scan of
+the textbook: subtraction within 20, tens, and two-digit minus two-digit without borrowing; Time
+is parts of the day, ordering, longer/shorter and days of the week, with no clock reading. Build
+with `bash package.sh mathut2`; answer key via `python3 qabuild.py mathut2`.
+
 ## Subject workbooks (`output/pdfs/`) — 10 pages each
 
 | File | What's inside |
@@ -105,7 +144,9 @@ qabuild.py         build an activity book WITH answer key appended (QA only)
 theme_*.py         one module per activity book (karate, cricket, hair, kpop, pouch,
                    engineer, comm, swim, football, basketball, nail, barbie,
                    janmashtami, bheem, machines, environment — puzzle books;
-                   nouns — a grammar worksheet with its own build_html())
+                   nouns — a grammar worksheet with its own build_html();
+                   evsut2, engut2, hinut2, gujut2, mathut2 — unit-test practice papers,
+                   also build_html(); ut_indic.py holds the Hindi/Gujarati helpers)
 book_*.py          one module per subject workbook (maths, english, evs,
                    gujarati, hindi, writing, brain)
 feedback/          your notes for the next iteration (tracked in git)

@@ -178,6 +178,95 @@ Newest entries at the top. Each round: **Feedback** (what you asked) → **Chang
 
 ---
 
+## EVS Unit Test 2 practice papers (2026-11-15)
+
+**Request**
+- Five practice unit tests for EVS, covering Ch 5 Our Food, Ch 7 Houses Around Us and
+  Ch 8 Clothes We Wear, in the paper style from the school's Unit Test 2 circular.
+
+**Changes**
+- New `theme_evsut2.py`: five 25-mark papers, 2 pages each (10 pages). Section A objective,
+  12 marks: MCQ 3, fill in the blanks 3 (with a word box), true/false 3, sort 3 (six words, half a
+  mark each). Section B subjective, 13 marks: four one-sentence answers, three one-or-two-sentence
+  answers (2 marks each), one situation-based question (3 marks).
+- Every paper draws on all three chapters. The circular gives only section totals and question
+  types, so the mark split inside each section is my choice.
+- Questions are original; the chapters were read in the school's online reader to match what is
+  taught, and nothing was downloaded or copied from the book.
+- Answer key kept out of the child's copy (`python3 qabuild.py evsut2`).
+- Built by name only (`bash package.sh evsut2`); not added to the combined packs.
+
+---
+
+## English Unit Test 2 practice papers (2026-11-15)
+
+**Request**
+- Five practice unit tests for English, with the chapters and paper style from the same school
+  circular. Confirmed: stories and poems are from Mulberry English Coursebook 1; poem lines are
+  not printed on the paper (closed-book).
+
+**Changes**
+- New `theme_engut2.py`: five 25-mark papers, 2 pages each (10 pages). Section A objective,
+  12 marks: MCQ 3, fill in the blanks 3 (word box), true/false 2, one-and-many 2 (four words,
+  half a mark each), circle this/that/these/those 2. Section B subjective, 13 marks: four
+  one-sentence answers, two think-and-answer questions (2 marks each), change one to many
+  (two sentences), one read-and-write question (3 marks).
+- Every paper covers all three stories and at least one poem, plus both grammar topics. The
+  circular only gives section totals and broad question types, so the split is my choice.
+- Both grammar topics turned out to be taught in the Mulberry coursebook itself (One and Many in
+  the Wormland chapter and chapter 20 of The New Grammar Tree; This/That/These/Those on the
+  coursebook's "Grammar at a Glance" page). The New Grammar Tree has no chapter with that title.
+- Questions are original; nothing was downloaded or copied from the books.
+- Answer key kept out of the child's copy. Built by name only (`bash package.sh engut2`).
+
+---
+
+## Hindi and Gujarati Unit Test 2 practice papers (2026-11-15)
+
+**Request**
+- Five practice papers each for Hindi and Gujarati, from the school circular alone (no textbook).
+  Confirmed by the parent: earlier Gujarati consonants are the varnamala from ક onwards; no matras
+  in either language; Gujarati numerals for ૧૧-૨૦; both Gujarati vowels અ and આ to be used;
+  common picture words; emoji pictures are fine (line art only if needed later).
+
+**Changes**
+- New `theme_hinut2.py`, `theme_gujut2.py` and shared `ut_indic.py`. Five 25-mark papers per
+  language, 2 pages each, with a separate answer key.
+- Hindi: A (12) match picture to letter 4, sort a letter puzzle into स्वर / व्यंजन 3, circle the
+  right letter 2 + odd letter 1, fill the missing letter 2. B (13) missing स्वर 3, missing व्यंजन 4,
+  first letter of a picture 4, tick the picture with a different first letter 2.
+- Gujarati: A (12) circle the letter for a picture 3, match 4, count pictures and circle the
+  number 2, circle the correct word 3. B (13) missing letters 3, missing numbers 2, make a word
+  from a consonant 3, unjumble letters 3, name the picture 2.
+- The circular lists question types and section totals only, so the split is my choice.
+- ङ, ञ, ण (Hindi) and ય (Gujarati) have no easy picture word and appear only in letter-only
+  questions. ऋ is printed in the Hindi vowel row but never left blank.
+- Pictures can be named differently by a child (the key lists the expected word and says to
+  accept the first letter of any other correct name).
+
+---
+
+## Maths Unit Test 2 practice papers (2026-11-15)
+
+**Request**
+- Five practice papers for Maths. The chapters are not on the Oxford site, so the parent scanned
+  the book (`~/Downloads/maths-book-scan.pdf`, 34 pages); paper style from the school circular.
+
+**Changes**
+- New `theme_mathut2.py` (written by a subagent, then re-checked here): five 25-mark papers,
+  2 pages each, separate answer key. A (10): MCQ 3, match 4, fill in the blanks 3. B (15):
+  very short answers 5, short answers 3 x 2, one long word problem 4.
+- Level taken from the scan: subtraction within 20 (take away, difference, n - 0, n - n),
+  subtracting tens, two-digit minus two-digit without borrowing (T/O columns and tens-and-ones
+  form), add-then-subtract, word problems up to 99. Time: parts of the day, ordering events,
+  longer/shorter, days of the week (Sunday first). The scanned Time chapter has no clock reading,
+  so the papers have no clocks.
+- Questions are original; the scan was used only for level and vocabulary.
+- Open points for the parent: the circular calls the chapters Ch.3 and Ch.4 but the book prints
+  them as 4 and 5 (header follows the circular); one Time page in the scan is partly cut off.
+
+---
+
 ## (next round goes here)
 
 **Feedback**
